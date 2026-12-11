@@ -1,0 +1,285 @@
+@use './Variables.sass' as *
+
+// Layout adjustments for phone-sized viewports (Android / mobile browsers)
+
+@media only screen and (max-width: 767.98px)
+  // The floating source switcher is a desktop hover panel;
+  // the track menu offers the same sources on a phone
+  .the-variants-panel
+    display: none !important
+
+  // More content fits on a phone screen
+  .ui.segment.main-segment
+    padding: 1rem
+
+  // The hero no longer pushes the first card half off the screen
+  .home-page-container
+    margin-top: 2vh
+
+  // List rows (saved tracks, history) carry a date and several icons.
+  // On a phone they wrap: title and artist get a readable width and
+  // the date and options move to a second line instead of squeezing
+  // the text to one letter per line.
+  // Browsers without :has() hide the date instead, which also keeps
+  // the text readable.
+  .main-simple-list-item .main-date-section
+    display: none !important
+  .main-simple-list-item:has(.main-date-section)
+    flex-wrap: wrap
+    & > .content
+      flex: 1 1 55% !important
+      min-width: 0 !important
+    .main-date-section
+      display: block !important
+      flex: 0 0 auto !important
+      margin-left: auto !important
+
+  // Row actions (delete, playlist, share) only appear on hover on a
+  // desktop; on a phone they must be visible to be reachable
+  .main-simple-list-item .base-options-popup-container
+    visibility: visible !important
+    opacity: 1 !important
+
+  // Search: the input gets its own full-width row,
+  // scope and source share the second row
+  .ui.sidebar.the-search-panel
+    height: 96px !important
+    .main-search-container
+      flex-wrap: wrap
+      align-content: flex-start
+      gap: 0.5rem
+      .search-input
+        flex: 1 1 100% !important
+        width: 100% !important
+        max-width: 100% !important
+        min-width: 0 !important
+      & > .main-right-large-section
+        flex: 1 1 0 !important
+        width: auto !important
+        min-width: 0 !important
+        margin-left: 0 !important
+
+  // Page header rows (country select, refresh) wrap instead of
+  // pushing the last button past the screen edge
+  .main-page-top-section
+    flex-wrap: wrap
+    gap: 0.5rem
+    & > .section
+      flex: 1 1 auto
+      min-width: 0
+      .base-dropdown-container
+        width: 100% !important
+
+  // The source icon takes room the track title needs on a phone
+  .ui.sidebar.the-player-panel
+    .playing-section .description.right
+      display: none !important
+    .playing-section
+      .info-block
+        .header,
+        .main-link,
+        .extra
+          overflow: hidden !important
+          text-overflow: ellipsis
+          white-space: nowrap
+  .main-settings-options-block
+    padding: 0.9rem 1rem !important
+
+  // Modal buttons wrap instead of squeezing into one row
+  .ui.modal > .actions
+    flex-wrap: wrap
+    gap: 0.5rem
+
+  // The navbar pages title must stay readable next to five buttons
+  .the-navbar-panel
+    .fitted.item
+      width: 40px !important
+    .main-navbar
+      width: 40px !important
+      min-width: 40px !important
+      padding: 0 !important
+    .navigation-container
+      padding-left: 0.25rem !important
+      padding-right: 0.25rem !important
+      .navigation
+        max-width: 100%
+        overflow: hidden
+        text-overflow: ellipsis
+        white-space: nowrap
+
+  // Semantic UI forces a 275px wide sidebar on mobile,
+  // which covers most of the screen: keep the icon rail
+  // and expand it only when it is explicitly opened.
+  .ui.sidebar.the-sidebar-panel
+    width: $sidebarPanelWidth !important
+    &:hover
+      width: $sidebarPanelWidth !important
+    &.is-expanded
+      width: 275px !important
+      .top-section
+        overflow-y: auto
+
+  // The sidebar is an overlay on phones, so the fixed panels
+  // have to be offset by the icon rail width
+  .pusher,
+  .the-navbar-panel,
+  .the-queue-panel,
+  .the-variants-panel
+    padding-left: $sidebarPanelWidth
+
+  // Extends .no-padding, so the offset needs to be important
+  .ui.sidebar.the-search-panel,
+  .ui.sidebar.the-player-panel
+    padding-left: $sidebarPanelWidth !important
+
+  // The queue panel is a right sidebar with a fixed desktop width
+  .the-queue-panel
+    width: calc(100vw - #{$sidebarPanelWidth}) !important
+    left: auto !important
+    right: 0 !important
+    padding-left: 0 !important
+  // The queue ends above the player bar instead of under it
+  // (the sidebar has top: 0 + height: 100%, so clamp the height)
+  body:has(.the-player-panel.visible) .the-queue-panel
+    max-height: calc(100% - #{$playerPanelHeight}) !important
+
+  // The player bar keeps its desktop 750px minimum, which pushes
+  // its right controls off a phone screen: let the sections shrink
+  .ui.sidebar.the-player-panel
+    .player-content-container
+      position: relative
+      min-width: 0 !important
+      width: 100%
+      height: 100% !important
+      align-items: flex-start !important
+      padding: 0.4rem 0.75rem 1.35rem !important
+    .playing-section
+      width: auto !important
+      flex: 1 1 auto !important
+      min-width: 0 !important
+      overflow: hidden
+      .image-50
+        width: 40px !important
+        height: 40px !important
+      .info-block
+        height: 42px !important
+    .main-right-section
+      flex: 0 0 auto !important
+      min-width: 0 !important
+      margin-left: 0.5rem !important
+      align-self: flex-start !important
+    // Current time, seeker and duration span the full bar
+    // at the bottom instead of squeezing between the controls
+    .bottom-section
+      position: absolute
+      left: 0.75rem
+      right: 0.75rem
+      bottom: 0.3rem
+      width: auto !important
+      margin-top: 0 !important
+      & > .middle-aligned
+        width: auto !important
+        .width-20
+          display: none !important
+        .width-60
+          flex: 0 0 auto !important
+          width: auto !important
+        .width-20.middle-end-aligned
+          display: flex !important
+          flex: 0 0 auto !important
+          width: auto !important
+    .main-small-buttons-container
+      .button
+        min-width: 36px !important
+        min-height: 36px !important
+        padding: 0.45rem !important
+        margin: 0 0.05rem !important
+      // Loop, equalizer and volume live in the phone's own controls
+      .button:has(> i.icon.redo),
+      .button:has(> i.icon.sliders),
+      .button:has(> i.icon.volume)
+        display: none !important
+
+  // Two-column pages (artist, track, album) stack instead
+  // of squeezing the right column off the screen
+  .main-columns-container
+    flex-direction: column !important
+    & > .left-column
+      width: 100% !important
+      min-width: 0 !important
+      margin-bottom: 1rem
+    & > .main-right-column
+      width: 100% !important
+      min-width: 0 !important
+      max-width: 100% !important
+      margin-left: 0 !important
+      margin-right: 0 !important
+
+  // Page tab bars scroll horizontally instead of widening the page
+  .base-tabs-container
+    min-width: 0
+    .base-tabs
+      min-width: 0
+      max-width: 100%
+      overflow-x: auto !important
+      .item
+        flex: 0 0 auto
+        white-space: nowrap
+
+  .the-search-results-panel
+    .results-container
+      top: 96px !important
+      width: calc(100vw - $sidebarPanelWidth - 20px)
+      max-width: 550px
+    .results-container.full-size
+      width: calc(100vw - $sidebarPanelWidth - 20px)
+
+  // Settings tabs become a horizontal scrollable row
+  // instead of a narrow side column
+  .ui.modal.the-settings-modal
+    .settings-group-tabs-container
+      flex-direction: column !important
+      overflow-x: hidden !important
+      .base-tabs
+        box-sizing: border-box
+        width: 100% !important
+        min-width: 0
+        margin: 0 0 1rem !important
+        display: grid !important
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+        gap: 0.25rem
+        overflow: visible !important
+        .item
+          margin: 0 !important
+          padding-left: 0.5rem !important
+          padding-right: 0.5rem !important
+          white-space: nowrap !important
+          overflow: hidden
+          text-overflow: ellipsis
+      .base-tab-container
+        width: 100% !important
+        min-width: 0
+        margin-left: 0 !important
+        flex: 1 1 auto !important
+      .main-settings-options-block
+        box-sizing: border-box
+        width: auto !important
+        max-width: 100%
+
+  // Setting labels keep their natural width instead of
+  // wrapping letter by letter next to a wide control
+  .main-settings-option
+    .main-settings-option-header
+      max-width: 55%
+    .base-dropdown-container.main-dropdown
+      flex: 0 1 auto !important
+      min-width: 0
+      max-width: 55%
+
+  // Prevents WebView from zooming into focused fields
+  .ui.input > input,
+  .ui.form input,
+  .ui.form textarea,
+  .ui.search > .prompt,
+  select
+    font-size: 16px !important

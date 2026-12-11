@@ -57,3 +57,14 @@
 # yalc is used for developing and testing electron-builder but we don't need the files
 .yalc
 yalc.lock
+/rust/target
+
+# android build output
+/android/.gradle
+/android/build
+/android/app/build
+/android/capacitor-cordova-android-plugins/build
+
+# local test screenshots and builds
+/*.png
+/artifacts

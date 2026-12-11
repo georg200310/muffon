@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">muffon</string>
+    <string name="title_activity_main">muffon</string>
+    <string name="package_name">com.muffon.android</string>
+    <string name="custom_url_scheme">com.muffon.android</string>
+    <string name="playback_channel_name">Wiedergabe</string>
+    <string name="playback_notification_title">muffon</string>
+    <string name="playback_notification_text">Wiedergabe läuft</string>
+</resources>

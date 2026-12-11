@@ -1,0 +1,16 @@
+{
+  "appId": "com.muffon.android",
+  "appName": "muffon",
+  "webDir": "build",
+  "loggingBehavior": "debug",
+  "android": {
+    "backgroundColor": "#202122",
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "native"
+    }
+  }
+}

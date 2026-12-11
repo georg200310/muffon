@@ -17,6 +17,7 @@
         class="main-system-input"
         type="file"
         webkitdirectory
+        multiple
         @change="handleChange"
       >
     </div>

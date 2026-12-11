@@ -8,7 +8,9 @@
 
     <AlbumOption />
 
-    <EqualizerOption />
+    <EqualizerOption
+      v-if="isWebAudioSupported"
+    />
 
     <PlayingFocusOption />
 
@@ -24,6 +26,7 @@ import AlbumOption from './PlayerOptions/AlbumOption.vue'
 import EqualizerOption from './PlayerOptions/EqualizerOption.vue'
 import PlayingFocusOption from './PlayerOptions/PlayingFocusOption.vue'
 import PauseOnVideoPlayOption from './PlayerOptions/PauseOnVideoPlayOption.vue'
+import webAudioMixin from '@/mixins/webAudioMixin'
 
 export default {
   name: 'PlayerOptions',
@@ -35,7 +38,10 @@ export default {
     EqualizerOption,
     PlayingFocusOption,
     PauseOnVideoPlayOption
-  }
+  },
+  mixins: [
+    webAudioMixin
+  ]
 }
 </script>
 

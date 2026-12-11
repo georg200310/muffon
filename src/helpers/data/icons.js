@@ -5,7 +5,9 @@ import {
 const systemIcons = {
   windows: 'windows',
   macos: 'apple',
-  linux: 'linux'
+  linux: 'linux',
+  android: 'mobile alternate',
+  web: 'desktop'
 }
 
 const systemIcon = systemIcons[systemName]

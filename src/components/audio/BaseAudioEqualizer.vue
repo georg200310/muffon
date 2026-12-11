@@ -136,7 +136,7 @@ export default {
       }
     ),
     audioOutput () {
-      return this.audioContext.destination
+      return this.audioContext?.destination
     },
     audioItems () {
       return [
@@ -322,6 +322,10 @@ export default {
     toggleAudioConnections (
       boolean
     ) {
+      if (!this.audioSource || !this.audioOutput) {
+        return
+      }
+
       function toggleAudioConnection (
         audioItem,
         index,

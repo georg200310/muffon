@@ -20,7 +20,8 @@ export default {
       barWidth: 1,
       barGapWidth: 1,
       colorPale: '#b589d6',
-      colorBase: '#804fb3'
+      colorBase: '#804fb3',
+      analyserNode: null
     }
   },
   computed: {
@@ -49,8 +50,7 @@ export default {
         )
     },
     analyser () {
-      return this.audioContext
-        .createAnalyser()
+      return this.analyserNode
     },
     barsArray () {
       return new Uint8Array(
@@ -70,9 +70,20 @@ export default {
 
     this.setCanvasContextData()
 
+    if (!this.audioContext || !this.audioSource) {
+      return
+    }
+
+    this.analyserNode =
+      this.audioContext.createAnalyser()
+
     this.setAudioSourceConnection()
 
     this.setAnalyserData()
+
+    if (this.audioStatus === 'play') {
+      this.setAnimation()
+    }
   },
   unmounted () {
     this.stopAnimation()
@@ -81,7 +92,7 @@ export default {
     handleAudioStatusChange (
       value
     ) {
-      if (value === 'play') {
+      if (value === 'play' && this.analyser) {
         this.setAnimation()
       } else {
         this.stopAnimation()
@@ -123,15 +134,27 @@ export default {
         gradient
     },
     setAudioSourceConnection () {
+      if (!this.audioSource || !this.analyser) {
+        return
+      }
+
       this.audioSource.connect(
         this.analyser
       )
     },
     setAnalyserData () {
+      if (!this.analyser) {
+        return
+      }
+
       this.analyser.fftSize =
         this.fftSize
     },
     setAnimation () {
+      if (!this.analyser) {
+        return
+      }
+
       this.animationFrame =
         requestAnimationFrame(
           this.handleRequestAnimationFrame

@@ -18,6 +18,9 @@
     "start:electron": "electron . --disable-gpu",
     "lint": "eslint ./src ./electron",
     "build:vue": "vite build",
+    "build:android": "pnpm build:vue && cap sync android",
+    "open:android": "cap open android",
+    "run:android": "pnpm build:android && cd android && ./gradlew assembleDebug",
     "build:electron": "electron-builder --dir",
     "build": "pnpm build:vue && pnpm build:electron",
     "package:electron": "electron-builder",
@@ -29,6 +32,10 @@
     "postuninstall": "electron-builder install-app-deps"
   },
   "dependencies": {
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/browser": "^9.0.2",
+    "@capacitor/core": "^9.0.0",
     "@xhayper/discord-rpc": "^1.5.1",
     "dayjs": "^1.11.23",
     "dotenv": "^18.0.10",
@@ -41,6 +48,8 @@
     "uuid": "^14.0.3"
   },
   "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.0.0",
     "@eslint/compat": "^2.1.1",
     "@eslint/eslintrc": "^3.3.7",
     "@eslint/js": "^10.0.1",

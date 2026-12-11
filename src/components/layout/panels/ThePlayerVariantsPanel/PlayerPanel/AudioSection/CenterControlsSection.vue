@@ -5,7 +5,7 @@
   >
     <div class="main-small-buttons-container middle-aligned">
       <EqualizerButton
-        v-if="isPlayerWithEqualizer"
+        v-if="isPlayerWithEqualizer && isWebAudioSupported"
       />
 
       <LoopButton />
@@ -39,6 +39,7 @@ import BaseQueueDirectionButtonContainer
   from '@/components/containers/BaseQueueDirectionButtonContainer.vue'
 import PlayButton from './CenterControlsSection/PlayButton.vue'
 import VolumeButton from './CenterControlsSection/VolumeButton.vue'
+import webAudioMixin from '@/mixins/webAudioMixin'
 
 export default {
   name: 'CenterControlsSection',
@@ -49,6 +50,9 @@ export default {
     PlayButton,
     VolumeButton
   },
+  mixins: [
+    webAudioMixin
+  ],
   computed: {
     ...mapState(
       layoutStore,

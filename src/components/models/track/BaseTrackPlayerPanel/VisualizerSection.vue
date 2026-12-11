@@ -1,7 +1,7 @@
 <template>
   <div class="track-section flex-full">
     <BaseAudioVisualiser
-      v-if="isCurrent"
+      v-if="isCurrent && isWebAudioSupported"
       class="width-100 height-100"
     />
   </div>
@@ -13,12 +13,16 @@ import {
 } from 'pinia'
 import playerStore from '@/stores/player'
 import BaseAudioVisualiser from '@/components/audio/BaseAudioVisualiser.vue'
+import webAudioMixin from '@/mixins/webAudioMixin'
 
 export default {
   name: 'VisualizerSection',
   components: {
     BaseAudioVisualiser
   },
+  mixins: [
+    webAudioMixin
+  ],
   props: {
     trackId: {
       type: String,

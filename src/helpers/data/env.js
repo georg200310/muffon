@@ -10,3 +10,12 @@ export const systemName =
     .sendAsyncCommand(
       'get-system-name'
     )
+
+export const isElectron =
+  [
+    'windows',
+    'macos',
+    'linux'
+  ].includes(
+    systemName
+  )

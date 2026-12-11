@@ -23,6 +23,9 @@ import {
   mapState
 } from 'pinia'
 import profileStore from '@/stores/profile'
+import {
+  systemName
+} from '@/helpers/data/env'
 import BaseTabsContainer
   from '@/components/containers/tabs/BaseTabsContainer.vue'
 import InterfaceOptions from './AppSettings/InterfaceOptions.vue'
@@ -198,11 +201,19 @@ export default {
       }
     ),
     tabsFormatted () {
-      if (this.profileId) {
-        return this.tabs
-      } else {
-        return this.guestTabs
+      const tabs = (
+        this.profileId
+          ? this.tabs
+          : this.guestTabs
+      )
+
+      if (systemName !== 'android') {
+        return tabs
       }
+
+      return tabs.filter(
+        this.isAvailableTab
+      )
     },
     guestTabs () {
       return this.tabs.filter(
@@ -215,6 +226,19 @@ export default {
       tabData
     ) {
       return tabData.isGuest
+    },
+    isAvailableTab (
+      tabData
+    ) {
+      const desktopOnlyScopes = [
+        'window',
+        'tabs',
+        'updates'
+      ]
+
+      return !desktopOnlyScopes.includes(
+        tabData.scope
+      )
     }
   }
 }
